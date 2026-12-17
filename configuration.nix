@@ -8,9 +8,11 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-     
-    ];
+];
 
+environment.shellAliases = {
+    rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles#nixos";
+  };
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -68,10 +70,13 @@
   packages = with pkgs; [];
 
   maid = {
-    file.xdg_config = {
-      # Example: "niri".source = "{{home}}/dotfiles/config/niri";
+      file.xdg_config = {
+        "niri".source = "{{home}}/dotfiles/config/niri";
+        "quickshell".source = "{{home}}/dotfiles/config/quickshell";
+        "zen/l921rawj.Default\\x20Profile/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
+        "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
+      };
     };
-  };
 };
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
