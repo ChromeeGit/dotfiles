@@ -1,0 +1,55 @@
+/* ============================================================================
+   1. CORE UI COLORS (THE CANVAS)
+   ============================================================================ */
+:root {
+  --background: #1b0606;
+  --on_background: #f1dede;
+  --surface: #220909;
+  --on_surface: #f1dede;
+  --surface_variant: #350f0f;
+  --on_surface_variant: #dcc0c0;
+
+  /* ============================================================================
+     2. PRIMARY & SECONDARY ACCENTS (THE FOCUS)
+     ============================================================================ */
+  --primary: #ffb3b6;
+  --on_primary: #630b1c;
+  --primary_container: #ff848d;
+  --on_primary_container: #46000e;
+
+  --secondary: #f9b5b8;
+  --on_secondary: #4e2326;
+  --secondary_container: #6c3b3e;
+  --on_secondary_container: #ffdcdc;
+
+  /* ============================================================================
+     3. TERTIARY & SURFACE CONTAINERS (DEPTH & HIGHLIGHTS)
+     ============================================================================ */
+  --tertiary: #56e9a0;
+  --on_tertiary: #003822;
+  --tertiary_container: #40be84;
+  --on_tertiary_container: #002414;
+
+  --surface_container_lowest: #150c0c;
+  --surface_container_low: #231919;
+  --surface_container: #571919;
+  --surface_container_high: #322727;
+  --surface_container_highest: #3e3232;
+
+  /* ============================================================================
+     4. OUTLINE, UTILITY, ERROR & INVERSE (BORDERS & FEEDBACK)
+     ============================================================================ */
+  --outline: #d15e5e;
+  --outline_variant: #564242;
+  --shadow: #000000;
+  --scrim: #000000;
+
+  --error: #ffb4ab;
+  --on_error: #690005;
+  --error_container: #93000a;
+  --on_error_container: #ffdad6;
+
+  --inverse_surface: #f1dede;
+  --inverse_on_surface: #392e2e;
+  --inverse_primary: #a13c47;
+}

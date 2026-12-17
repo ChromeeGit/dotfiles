@@ -1,0 +1,18 @@
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nix-maid.url = "git+https://codeberg.org/viperML/nix-maid.git";
+    zen-browser.url = "github:youwen5/zen-browser-flake";
+  };
+
+  outputs = { self, nixpkgs, nix-maid, ... }@inputs: {
+    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        nix-maid.nixosModules.default
+        ./configuration.nix
+      ];
+    };
+  };
+}

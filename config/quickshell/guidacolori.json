@@ -1,0 +1,68 @@
+================================================================================
+MATERIAL DESIGN 3 (MATUGEN) DYNAMIC COLOR ROLE REFERENCE
+================================================================================
+Note: Exact hex values change dynamically with each wallpaper, while the
+functional role of each variable stays the same across your UI.
+
+--------------------------------------------------------------------------------
+1. CORE UI COLORS (THE CANVAS)
+--------------------------------------------------------------------------------
+Form the background foundation of panels, bars, and windows.
+
+background            (#060c18) -> Deepest background layer of windows/panels.
+on_background         (#e2e2e8) -> Primary text/icons directly on background.
+surface               (#090d21) -> Cards, menus, and standard UI components.
+on_surface            (#e2e2e8) -> Text/icons placed on standard surfaces.
+surface_variant       (#0f1533) -> Subtle elements & inactive buttons/workspaces.
+on_surface_variant    (#c3c6d2) -> Muted text/icons on surface_variant items.
+
+--------------------------------------------------------------------------------
+2. PRIMARY & SECONDARY ACCENTS (THE FOCUS)
+--------------------------------------------------------------------------------
+Draw attention to active, focused, or interactive elements.
+
+primary               (#adc6ff) -> Main accent (focused workspace, primary CTA).
+on_primary            (#002e68) -> High-contrast text/icons on top of primary.
+primary_container     (#7ea3ed) -> Softer primary for hover states & badges.
+on_primary_container  (#00173a) -> Text/icons inside primary_container.
+
+secondary             (#b9c6e7) -> Complementary accent for secondary buttons.
+on_secondary          (#23304a) -> Text/icons on top of secondary.
+secondary_container   (#3c4964) -> Container fill for secondary UI elements.
+on_secondary_container(#dae4ff) -> Text/icons inside secondary_container.
+
+--------------------------------------------------------------------------------
+3. TERTIARY & SURFACE CONTAINERS (DEPTH & HIGHLIGHTS)
+--------------------------------------------------------------------------------
+Contrasting accents and a 5-tier shade scale for UI elevation.
+
+tertiary              (#f0c051) -> Contrasting highlight for notifications/badges.
+on_tertiary           (#3f2e00) -> Text/icons on top of tertiary.
+tertiary_container    (#c99d31) -> Softer container shade for tertiary accents.
+on_tertiary_container (#211600) -> Text/icons inside tertiary_container.
+
+surface_container_lowest  (#0c0e12) -> Lowest tier: recessed background items.
+surface_container_low     (#1a1b20) -> Low tier: subtle element grouping.
+surface_container         (#192a54) -> Default tier: standard containers.
+surface_container_high    (#282a2f) -> High tier: raised cards or active panels.
+surface_container_highest (#33353a) -> Highest tier: floating popups & menus.
+
+--------------------------------------------------------------------------------
+4. OUTLINE, UTILITY, ERROR & INVERSE (BORDERS & FEEDBACK)
+--------------------------------------------------------------------------------
+Borders, shadows, error alerts, and high-contrast overlays.
+
+outline               (#5b72ce) -> Focused borders and prominent dividers.
+outline_variant       (#434751) -> Subtle borders, hairlines, and separators.
+shadow                (#000000) -> Drop shadows under floating elements.
+scrim                 (#000000) -> Dimming overlay behind modals/popups.
+
+error                 (#ffb4ab) -> Alerts, warnings, and failed states.
+on_error              (#690005) -> Text/icons placed on error backgrounds.
+error_container       (#93000a) -> Background fill for error banners/badges.
+on_error_container    (#ffb4ab) -> High-contrast text/icons inside error banners.
+
+inverse_surface       (#e2e2e8) -> High-contrast fill for tooltips/snackbars.
+inverse_on_surface    (#2f3035) -> Text/icons placed on inverse_surface.
+inverse_primary       (#365da2) -> Primary accent tuned for inverse_surface.
+================================================================================

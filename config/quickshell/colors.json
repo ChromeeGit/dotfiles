@@ -1,0 +1,87 @@
+# ============================================================================
+# 1. CORE UI COLORS (THE CANVAS)
+# ============================================================================
+# Deepest background layer of windows and panels
+background = "#1b0606"
+# Primary text and icons placed directly on background
+on_background = "#f1dede"
+# Cards, menus, and standard UI components
+surface = "#220909"
+# Text and icons placed on standard surfaces
+on_surface = "#f1dede"
+# Subtle elements, secondary cards, and inactive buttons/workspaces
+surface_variant = "#350f0f"
+# Muted text and icons on surface_variant elements
+on_surface_variant = "#dcc0c0"
+
+# ============================================================================
+# 2. PRIMARY & SECONDARY ACCENTS (THE FOCUS)
+# ============================================================================
+# Main accent for active states (focused workspace, primary CTA)
+primary = "#ffb3b6"
+# High-contrast text and icons placed on top of primary
+on_primary = "#630b1c"
+# Softer primary shade for hover states and active badges
+primary_container = "#ff848d"
+# Text and icons placed inside primary_container
+on_primary_container = "#46000e"
+
+# Complementary accent for secondary buttons and subtle indicators
+secondary = "#f9b5b8"
+# Text and icons placed on top of secondary
+on_secondary = "#4e2326"
+# Container fill for secondary UI elements
+secondary_container = "#6c3b3e"
+# Text and icons placed inside secondary_container
+on_secondary_container = "#ffdcdc"
+
+# ============================================================================
+# 3. TERTIARY & SURFACE CONTAINERS (DEPTH & HIGHLIGHTS)
+# ============================================================================
+# Contrasting accent for notifications, badges, and special highlights
+tertiary = "#56e9a0"
+# Text and icons placed on top of tertiary
+on_tertiary = "#003822"
+# Softer container shade for tertiary accents
+tertiary_container = "#40be84"
+# Text and icons placed inside tertiary_container
+on_tertiary_container = "#002414"
+
+# Lowest elevation tier for recessed background items
+surface_container_lowest = "#150c0c"
+# Low elevation tier for subtle element grouping
+surface_container_low = "#231919"
+# Default elevation tier for standard containers
+surface_container = "#571919"
+# High elevation tier for raised cards or active panels
+surface_container_high = "#322727"
+# Highest elevation tier for floating popups and menus
+surface_container_highest = "#3e3232"
+
+# ============================================================================
+# 4. OUTLINE, UTILITY, ERROR & INVERSE (BORDERS & FEEDBACK)
+# ============================================================================
+# Focused borders and prominent dividers
+outline = "#d15e5e"
+# Subtle borders, hairlines, and widget separators
+outline_variant = "#564242"
+# Drop shadows under floating elements
+shadow = "#000000"
+# Semi-transparent dimming overlay behind modals or popups
+scrim = "#000000"
+
+# Alerts, warnings, and failed states
+error = "#ffb4ab"
+# Text and icons placed on error backgrounds
+on_error = "#690005"
+# Background fill for error banners or badges
+error_container = "#93000a"
+# High-contrast text and icons inside error_container
+on_error_container = "#ffdad6"
+
+# High-contrast background for tooltips or snackbars
+inverse_surface = "#f1dede"
+# Text and icons placed on inverse_surface
+inverse_on_surface = "#392e2e"
+# Primary accent tuned for contrast against inverse_surface
+inverse_primary = "#a13c47"

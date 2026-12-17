@@ -1,0 +1,10 @@
+[Install]
+WantedBy=default.target
+
+[Service]
+ExecStart=/nix/store/j7xi9x675k50mzvkbww9pp4kxv6dz64q-skwd-suite-binary-1.0.0-beta.29/bin/skwd-walld --wait-for-session
+Restart=on-failure
+
+[Unit]
+After=graphical-session.target
+Description=skwd-wall daemon

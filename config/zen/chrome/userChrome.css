@@ -1,0 +1,18 @@
+@import url("iriscolors.css");
+
+.zen-current-workspace-indicator,
+vbox.zen-workspace-tabs-section.zen-current-workspace-indicator,
+#zen-current-workspace-indicator-container {
+    display: none !important;
+}
+
+/* Hide the New Tab (+) button */
+#zen-create-new-button {
+    display: none !important;
+}
+
+/* Hide the Separator Line */
+.pinned-tabs-container-separator {
+    display: none !important;
+}
+
