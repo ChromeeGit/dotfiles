@@ -10,6 +10,16 @@
       ./hardware-configuration.nix
 ];
 
+systemd.user.services.skwd-walld = {
+    description = "skwd-wall daemon";
+    after = [ "graphical-session.target" ];
+    wantedBy = [ "default.target" ];
+    serviceConfig = {
+      ExecStart = "/home/matteo/.nix-profile/bin/skwd-walld --wait-for-session";
+      Restart = "on-failure";
+    };
+  };
+
 environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles#nixos";
   };
