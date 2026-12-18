@@ -38,7 +38,7 @@ function closePopups() {
 
 FileView {
     id: colorFile
-    path: "/home/matteo/.config/quickshell/colors.json"
+    path: "/home/matteo/dotfiles/config/quickshell/colors.json"
     blockLoading: true
     watchChanges: true
     onFileChanged: colorFile.reload()
