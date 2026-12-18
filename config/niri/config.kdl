@@ -70,7 +70,7 @@ window-rule {
 binds {
     // Core apps & session
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Mod+Q hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
@@ -90,7 +90,7 @@ binds {
 
     // Overview & close
     Mod+O repeat=false { toggle-overview; }
-    Mod+Q repeat=false { close-window; }
+    Mod+W repeat=false { close-window; }
 
     // Focus windows / columns
     Mod+Left  { focus-column-left; }
@@ -192,18 +192,17 @@ binds {
     Mod+Comma        { consume-window-into-column; }
     Mod+Period       { expel-window-from-column; }
 
-    Mod+R            { switch-preset-column-width; }
-    Mod+Shift+R      { switch-preset-column-width-back; }
-    Mod+Ctrl+Shift+R { switch-preset-window-height; }
-    Mod+Ctrl+R       { reset-window-height; }
+    Mod+T            { switch-preset-column-width; }
+    Mod+Shift+T      { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+T { switch-preset-window-height; }
+    Mod+Ctrl+T       { reset-window-height; }
 
     Mod+F            { maximize-column; }
     Mod+Shift+F      { fullscreen-window; }
     Mod+M            { maximize-window-to-edges; }
     Mod+Ctrl+F       { expand-column-to-available-width; }
-
-    Mod+C            { center-column; }
-    Mod+Ctrl+C       { center-visible-columns; }
+//  Mod+C            { center-column; }
+//  Mod+Ctrl+C       { center-visible-columns; }
 
     Mod+Minus        { set-column-width "-10%"; }
     Mod+Equal        { set-column-width "+10%"; }
@@ -213,7 +212,7 @@ binds {
     // Floating & tabbed columns
     Mod+V       { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
-    Mod+W       { toggle-column-tabbed-display; }
+//  Mod+W       { toggle-column-tabbed-display; }
 
     // Screenshots
     Print      { screenshot; }
