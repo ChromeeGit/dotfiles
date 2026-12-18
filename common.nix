@@ -20,7 +20,7 @@ systemd.user.services.skwd-walld = {
   };
 
 environment.shellAliases = {
-    rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles#nixos";
+    rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles";
   };
 
   # Use the systemd-boot EFI boot loader.
@@ -107,6 +107,7 @@ environment.shellAliases = {
   nix.settings.experimental-features = [ "nix-command" "flakes"];
 
   environment.systemPackages = with pkgs; [
+  quickshell
   git
   neovim
   kitty
