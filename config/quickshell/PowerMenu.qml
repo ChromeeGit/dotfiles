@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
 
 RowLayout {
 	id: powerRoot
@@ -30,14 +29,6 @@ Timer {
 			Theme.closePopups();
   }
  }
-}
-
-HyprlandFocusGrab {
-	windows: powerButtonRect.QsWindow.window
-		? [powerPopup, powerButtonRect.QsWindow.window]
-		: [powerPopup]
-	active: powerRoot.isPanelOpen
-	onCleared: Theme.closePopups()
 }
 
 Rectangle {
@@ -115,7 +106,7 @@ Repeater {
 	model: [
 		{ label: "Power Off", icon: "󰐥", cmd: ["systemctl", "poweroff"] },
 		{ label: "Restart",   icon: "󰜉", cmd: ["systemctl", "reboot"] },
-		{ label: "Log Out",   icon: "󰍃", cmd: ["hyprctl", "dispatch", "hl.dsp.exit()"] }]
+		{ label: "Log Out",   icon: "󰍃", cmd: ["niri", "msg", "action", "quit", "--skip-confirmation"] }]
 
 	delegate: Rectangle {
 		id: rowRect

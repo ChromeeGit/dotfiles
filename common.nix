@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
 ];
 
+systemd.user.services.skwd-walld.path = [ "/run/current-system/sw" ];
 systemd.user.services.skwd-walld = {
     description = "skwd-wall daemon";
     after = [ "graphical-session.target" ];
@@ -18,6 +19,24 @@ systemd.user.services.skwd-walld = {
       Restart = "on-failure";
     };
   };
+
+systemd.user.paths.skwd-kitty-iris = {
+  unitConfig.Description = "Watch skwd-wall-v2 palette for Kitty updates";
+  pathConfig = {
+    PathChanged = "/home/matteo/.cache/skwd-wall-v2/scheme.json";
+    Unit = "skwd-kitty-iris.service";
+  };
+  wantedBy = [ "default.target" ];
+};
+
+systemd.user.services.skwd-kitty-iris = {
+  unitConfig.Description = "Render Kitty colors from skwd-wall-v2 palette";
+  path = [ pkgs.nix pkgs.procps ];
+  serviceConfig = {
+    Type = "oneshot";
+    ExecStart = "/home/matteo/dotfiles/scripts/render-kitty-iris.sh /home/matteo/.cache/skwd-wall-v2/scheme.json";
+  };
+};
 
 environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles";
@@ -95,7 +114,7 @@ maid = {
     file.xdg_config = {
       "niri".source = "{{home}}/dotfiles/config/niri";
       "quickshell".source = "{{home}}/dotfiles/config/quickshell";
-      "kitty".source = "{{home}}/dotfiles/config/kitty";
+      "kitty/kitty.conf".source = "{{home}}/dotfiles/config/kitty/kitty.conf";
       "zen/l921rawj.Default\\x20Profile/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
       "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
     };

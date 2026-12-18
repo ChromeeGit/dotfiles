@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Services.Pipewire
 
 
@@ -39,13 +38,6 @@ Timer {
  }
 }
 
-HyprlandFocusGrab {
-    windows: buttonRect.QsWindow.window
-        ? [audioPopup, buttonRect.QsWindow.window]
-        : [audioPopup]
-    active: volumeRoot.isPanelOpen
-    onCleared: Theme.closePopups()
-}
 Rectangle {
 	id: buttonRect
 	Layout.preferredWidth: Theme.buttonWidth
@@ -139,7 +131,7 @@ Text {
 MouseArea {
 	anchors.fill: parent
 	cursorShape: Qt.PointingHandCursor
-	onClicked: volumeRoot.isPanelOpen = false
+	onClicked: Theme.closePopups()
   }
  }
 
