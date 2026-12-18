@@ -26,12 +26,26 @@ environment.shellAliases = {
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.timeout = 5;
-  boot.loader.efi.canTouchEfiVariables = true;
-  
-
-  
-  
+  boot.loader.efi.canTouchEfiVariables = true; 
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.loader.systemd-boot.configurationLimit = 5;
+
+boot.loader.systemd-boot.extraInstallCommands = ''
+  for f in /boot/loader/entries/nixos-*.conf; do
+    line=$(${pkgs.gnugrep}/bin/grep -E '^version Generation [0-9]+' "$f" || true)
+    if [ -n "$line" ]; then
+      gen=$(echo "$line" | ${pkgs.gnused}/bin/sed -E 's/^version Generation ([0-9]+).*/\1/')
+      date=$(echo "$line" | ${pkgs.gnused}/bin/sed -E 's/.*built on ([0-9]{4})-([0-9]{2})-([0-9]{2}).*/\3\/\2\/\1/')
+      sort_num=$(printf "%06d" $((999999 - gen)))
+      ${pkgs.gnused}/bin/sed -i \
+        -e "s|^title .*|title NixOS ($gen), $date|" \
+        -e "s|^sort-key .*|sort-key nixos-$sort_num|" \
+        -e "/^version /d" \
+        "$f"
+    fi
+  done
+'';
+
   hardware.enableRedistributableFirmware = true;
   hardware.usb-modeswitch.enable = true;
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -77,14 +91,19 @@ environment.shellAliases = {
   extraGroups = [ "networkmanager" "wheel" ];
   packages = with pkgs; [];
 
-  maid = {
-      file.xdg_config = {
-        "niri".source = "{{home}}/dotfiles/config/niri";
-        "quickshell".source = "{{home}}/dotfiles/config/quickshell";
-        "zen/l921rawj.Default\\x20Profile/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
-        "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
-      };
+maid = {
+    file.xdg_config = {
+      "niri".source = "{{home}}/dotfiles/config/niri";
+      "quickshell".source = "{{home}}/dotfiles/config/quickshell";
+      "kitty".source = "{{home}}/dotfiles/config/kitty";
+      "zen/l921rawj.Default\\x20Profile/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
+      "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
     };
+
+    file.home = {
+      ".zshrc".source = "{{home}}/dotfiles/config/zsh/.zshrc";
+    };
+  };
 };
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -101,8 +120,21 @@ environment.shellAliases = {
   };
 };
 
-  programs.niri.enable = true;
-  services.displayManager.defaultSession = "niri";
+programs.niri.enable = true;
+services.displayManager.defaultSession = "niri";
+
+programs.zsh = {
+  enable = true;
+  enableCompletion = true;
+  autosuggestions.enable = true;
+  syntaxHighlighting.enable = true;
+};
+
+users.defaultUserShell = pkgs.zsh;
+
+fonts.packages = with pkgs; [
+  nerd-fonts.space-mono
+];
 
   nix.settings.experimental-features = [ "nix-command" "flakes"];
 
