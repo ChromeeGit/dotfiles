@@ -6,13 +6,26 @@
   };
 
   outputs = { self, nixpkgs, nix-maid, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations = {
+     desktop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         nix-maid.nixosModules.default
-        ./configuration.nix
+        ./hosts/desktop
+	./common.nix
       ];
+    };
+
+      laptop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        nix-maid.nixosModules.default
+        ./hosts/laptop
+	./common.nix
+	];
+      };
     };
   };
 }
