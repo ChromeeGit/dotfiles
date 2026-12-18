@@ -61,6 +61,8 @@ animations {
 window-rule {
     match app-id=r#"(firefox|zen)"# title="^Picture-in-Picture$"
     open-floating true
+}
+window-rule {
     match is-focused=false
     opacity 0.92
 }
