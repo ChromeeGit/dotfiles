@@ -20,23 +20,7 @@ systemd.user.services.skwd-walld = {
     };
   };
 
-systemd.user.paths.skwd-kitty-iris = {
-  unitConfig.Description = "Watch skwd-wall-v2 palette for Kitty updates";
-  pathConfig = {
-    PathChanged = "/home/matteo/.cache/skwd-wall-v2/scheme.json";
-    Unit = "skwd-kitty-iris.service";
-  };
-  wantedBy = [ "default.target" ];
-};
 
-systemd.user.services.skwd-kitty-iris = {
-  unitConfig.Description = "Render Kitty colors from skwd-wall-v2 palette";
-  path = [ pkgs.nix pkgs.procps ];
-  serviceConfig = {
-    Type = "oneshot";
-    ExecStart = "/home/matteo/dotfiles/scripts/render-kitty-iris.sh /home/matteo/.cache/skwd-wall-v2/scheme.json";
-  };
-};
 
 environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles";
@@ -117,6 +101,8 @@ maid = {
       "kitty/kitty.conf".source = "{{home}}/dotfiles/config/kitty/kitty.conf";
       "zen/l921rawj.Default\\x20Profile/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
       "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
+      "skwd-wall-v2/config.json".source = "{{home}}/dotfiles/config/skwdwallv2/config.json";
+      "matugen/config.toml".source = "{{home}}/dotfiles/config/matugen/config.toml";
     };
 
     file.home = {
@@ -139,6 +125,28 @@ maid = {
   };
 };
 
+systemd.user.paths.matugen-wallpaper-watch = {
+  description = "Watch skwd-wall-v2 last-applied.json for wallpaper changes";
+  wantedBy = [ "default.target" ];
+  pathConfig = {
+    PathChanged = "%h/.cache/skwd-wall-v2/last-applied.json";
+  };
+};
+
+systemd.user.services.matugen-wallpaper-watch = {
+  description = "Run matugen on skwd-wall-v2 wallpaper change";
+  path = [ pkgs.jq pkgs.matugen ];
+  serviceConfig = {
+    Type = "oneshot";
+    ExecStart = pkgs.writeShellScript "run-matugen-from-skwd" ''
+      WALL=$(jq -r '.any.path // .landscape.path // .portrait.path // empty' "$HOME/.cache/skwd-wall-v2/last-applied.json")
+      if [ -n "$WALL" ] && [ -f "$WALL" ]; then
+        matugen image "$WALL" -m dark -t scheme-fidelity --source-color-index 0
+      fi
+    '';
+  };
+};
+
 programs.niri.enable = true;
 services.displayManager.defaultSession = "niri";
 
@@ -158,6 +166,7 @@ fonts.packages = with pkgs; [
   nix.settings.experimental-features = [ "nix-command" "flakes"];
 
   environment.systemPackages = with pkgs; [
+  matugen
   quickshell
   git
   neovim

@@ -1,0 +1,6 @@
+[config]
+
+[templates.quickshell]
+input_path = '~/dotfiles/config/skwdwallv2/templates/quickshell.tmpl'
+output_path = '~/.config/quickshell/colors.json'
+

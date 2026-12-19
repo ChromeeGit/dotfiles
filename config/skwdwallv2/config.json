@@ -1,0 +1,18 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "activeLayout": "My layout",
+      "savedLayouts": [
+        {
+          "name": "My layout",
+          "values": {}
+        }
+      ]
+    }
+  },
+  "integrations": ["quickshell", "zen", "kitty", "niri"],
+  "theme": {
+    "engine": "matugen",
+    "scheme": "vibrant"
+  }
+}
