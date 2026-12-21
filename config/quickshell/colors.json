@@ -2,69 +2,69 @@
 # 1. CORE UI COLORS (THE CANVAS)
 # ============================================================================
 # Deepest background layer of windows and panels
-background = "#1f0f0d"
+background = "#1d100f"
 # Primary text and icons placed directly on background
-on_background = "#fbdcd7"
+on_background = "#f6ddda"
 # Cards, menus, and standard UI components
-surface = "#1f0f0d"
+surface = "#1d100f"
 # Text and icons placed on standard surfaces
-on_surface = "#fbdcd7"
+on_surface = "#f6ddda"
 # Subtle elements, secondary cards, and inactive buttons/workspaces
-surface_variant = "#5c403b"
+surface_variant = "#59413f"
 # Muted text and icons on surface_variant elements
-on_surface_variant = "#e5bdb7"
+on_surface_variant = "#e1bfbc"
 
 # ============================================================================
 # 2. PRIMARY & SECONDARY ACCENTS (THE FOCUS)
 # ============================================================================
 # Main accent for active states (focused workspace, primary CTA)
-primary = "#ffb4a8"
+primary = "#ffb3ae"
 # High-contrast text and icons placed on top of primary
-on_primary = "#690000"
+on_primary = "#68000c"
 # Softer primary shade for hover states and active badges
-primary_container = "#c31e13"
+primary_container = "#9a1920"
 # Text and icons placed inside primary_container
-on_primary_container = "#ffffff"
+on_primary_container = "#ffe8e6"
 
 # Complementary accent for secondary buttons and subtle indicators
-secondary = "#ffb4a8"
+secondary = "#ffb3ae"
 # Text and icons placed on top of secondary
-on_secondary = "#630e07"
+on_secondary = "#591b1a"
 # Container fill for secondary UI elements
-secondary_container = "#83251b"
+secondary_container = "#76312e"
 # Text and icons placed inside secondary_container
-on_secondary_container = "#ffd7d1"
+on_secondary_container = "#ffd7d4"
 
 # ============================================================================
 # 3. TERTIARY & SURFACE CONTAINERS (DEPTH & HIGHLIGHTS)
 # ============================================================================
 # Contrasting accent for notifications, badges, and special highlights
-tertiary = "#adc6ff"
+tertiary = "#92cef3"
 # Text and icons placed on top of tertiary
-on_tertiary = "#002e69"
+on_tertiary = "#00344a"
 # Softer container shade for tertiary accents
-tertiary_container = "#005fcb"
+tertiary_container = "#005474"
 # Text and icons placed inside tertiary_container
-on_tertiary_container = "#ffffff"
+on_tertiary_container = "#daefff"
 
 # Lowest elevation tier for recessed background items
-surface_container_lowest = "#190a08"
+surface_container_lowest = "#170b0a"
 # Low elevation tier for subtle element grouping
-surface_container_low = "#281715"
+surface_container_low = "#261817"
 # Default elevation tier for standard containers
-surface_container = "#2c1b19"
+surface_container = "#2a1c1b"
 # High elevation tier for raised cards or active panels
-surface_container_high = "#382623"
+surface_container_high = "#352625"
 # Highest elevation tier for floating popups and menus
-surface_container_highest = "#43302d"
+surface_container_highest = "#413130"
 
 # ============================================================================
 # 4. OUTLINE, UTILITY, ERROR & INVERSE (BORDERS & FEEDBACK)
 # ============================================================================
 # Focused borders and prominent dividers
-outline = "#ac8883"
+outline = "#a88987"
 # Subtle borders, hairlines, and widget separators
-outline_variant = "#5c403b"
+outline_variant = "#59413f"
 # Drop shadows under floating elements
 shadow = "#000000"
 # Semi-transparent dimming overlay behind modals or popups
@@ -80,9 +80,9 @@ error_container = "#93000a"
 on_error_container = "#ffdad6"
 
 # High-contrast background for tooltips or snackbars
-inverse_surface = "#fbdcd7"
+inverse_surface = "#f6ddda"
 # Text and icons placed on inverse_surface
-inverse_on_surface = "#3f2c29"
+inverse_on_surface = "#3c2d2b"
 # Primary accent tuned for contrast against inverse_surface
-inverse_primary = "#bb170e"
+inverse_primary = "#b12b2e"
 
