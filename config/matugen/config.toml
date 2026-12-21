@@ -1,6 +1,10 @@
 [config]
 
 [templates.quickshell]
-input_path = '~/dotfiles/config/skwdwallv2/templates/quickshell.tmpl'
+input_path = '~/dotfiles/config/matugen/templates/quickshell.tmpl'
 output_path = '~/.config/quickshell/colors.json'
 
+[templates.kitty]
+input_path = '~/dotfiles/config/matugen/templates/kitty.conf'
+output_path = '~/.config/kitty/colors.conf'
+post_hook = 'pkill -SIGUSR1 kitty || true'

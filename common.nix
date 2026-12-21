@@ -103,6 +103,7 @@ maid = {
       "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
       "skwd-wall-v2/config.json".source = "{{home}}/dotfiles/config/skwdwallv2/config.json";
       "matugen/config.toml".source = "{{home}}/dotfiles/config/matugen/config.toml";
+      "nvim".source = "{{home}}/dotfiles/config/nvim";
     };
 
     file.home = {
@@ -169,12 +170,17 @@ fonts.packages = with pkgs; [
   matugen
   quickshell
   git
-  neovim
   kitty
   fuzzel
   nix-search-cli
   usbutils
   inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+ # Nvim
+   neovim
+   gcc
+   tree-sitter
+
 ];
 
   # Some programs need SUID wrappers, can be configured further or are
