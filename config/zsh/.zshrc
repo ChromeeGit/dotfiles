@@ -7,15 +7,6 @@ precmd() {
   if [[ "$PWD" == "$HOME" ]]; then
     PROMPT="${nl}%B%F{#ffffff}❯%f%b "
   else
-    local path_color="" key="" val=""
-    if [[ -r "$HOME/.config/kitty/colors.conf" ]]; then
-      while read -r key val _ || [[ -n "$key" ]]; do
-        if [[ "$key" == "selection_background" ]]; then
-          path_color="$val"
-          break
-        fi
-      done < "$HOME/.config/kitty/colors.conf"
-    fi
-    PROMPT="${nl}%F{${path_color:-12}}%~%f %B%F{#ffffff}❯%f%b "
+    PROMPT="${nl}%F{12}%~%f %B%F{#ffffff}❯%f%b "
   fi
 }
