@@ -15,7 +15,7 @@ systemd.user.services.skwd-walld = {
     after = [ "graphical-session.target" ];
 	    wantedBy = [ "default.target" ];
     serviceConfig = {
-      ExecStart = "/home/matteo/.nix-profile/bin/skwd-walld --wait-for-session";
+      ExecStart = "/run/current-system/sw/bin/skwd-walld --wait-for-session";
       Restart = "on-failure";
     };
   };
@@ -175,6 +175,7 @@ fonts.packages = with pkgs; [
   nix-search-cli
   usbutils
   inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+  inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default
 
  # Nvim
    neovim

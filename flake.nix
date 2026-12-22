@@ -3,6 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nix-maid.url = "git+https://codeberg.org/viperML/nix-maid.git";
     zen-browser.url = "github:youwen5/zen-browser-flake";
+    skwd-wall.url = "github:liixini/skwd-wall/nix";
   };
 
   outputs = { self, nixpkgs, nix-maid, ... }@inputs: {
