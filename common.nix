@@ -20,7 +20,9 @@ systemd.user.services.skwd-walld = {
     };
   };
 
-
+environment.sessionVariables = {
+  MOZ_LEGACY_PROFILES = "1";
+};
 
 environment.shellAliases = {
     rebuild = "sudo nixos-rebuild switch --flake ~/dotfiles";
@@ -96,14 +98,18 @@ boot.loader.systemd-boot.extraInstallCommands = ''
 
 maid = {
     file.xdg_config = {
-      "niri".source = "{{home}}/dotfiles/config/niri";
-      "quickshell".source = "{{home}}/dotfiles/config/quickshell";
-      "kitty".source = "{{home}}/dotfiles/config/kitty";
-      "zen/l921rawj.Default\\x20Profile/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
-      "zen/l921rawj.Default\\x20Profile/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
-      "skwd-wall-v2/config.json".source = "{{home}}/dotfiles/config/skwdwallv2/config.json";
-      "matugen/config.toml".source = "{{home}}/dotfiles/config/matugen/config.toml";
-      "nvim".source = "{{home}}/dotfiles/config/nvim";
+"niri".source = "{{home}}/dotfiles/config/niri";
+"quickshell".source = "{{home}}/dotfiles/config/quickshell";
+"kitty".source = "{{home}}/dotfiles/config/kitty";
+"nvim".source = "{{home}}/dotfiles/config/nvim";
+
+"zen/profiles.ini".source = "{{home}}/dotfiles/config/zen/profiles.ini";
+"zen/default/chrome".source = "{{home}}/dotfiles/config/zen/chrome";
+"zen/default/user.js".source = "{{home}}/dotfiles/config/zen/user.js";
+
+"skwd-wall-v2/config.json".source = "{{home}}/dotfiles/config/skwdwallv2/config.json";
+
+"matugen/config.toml".source = "{{home}}/dotfiles/config/matugen/config.toml";
     };
 
     file.home = {
