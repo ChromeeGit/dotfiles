@@ -1,4 +1,4 @@
-@import url("iriscolors.css");
+@import url("matugen-chrome.css");
 
 .zen-current-workspace-indicator,
 vbox.zen-workspace-tabs-section.zen-current-workspace-indicator,
@@ -16,3 +16,13 @@ vbox.zen-workspace-tabs-section.zen-current-workspace-indicator,
     display: none !important;
 }
 
+
+/* Nasconde il tasto X (chiudi) su tutte le schede */
+.tabbrowser-tab .tab-close-button {
+  display: none !important;
+}
+
+/* Nasconde completamente il dropdown dei suggerimenti sotto la barra URL */
+.urlbarView {
+  display: none !important;
+}

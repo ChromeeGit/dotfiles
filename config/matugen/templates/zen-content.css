@@ -1,0 +1,36 @@
+@import url("matugen-chrome.css");
+
+/* Nasconde l'indicatore del workspace corrente */
+.zen-current-workspace-indicator,
+vbox.zen-workspace-tabs-section.zen-current-workspace-indicator,
+#zen-current-workspace-indicator-container {
+  display: none !important;
+}
+
+/* Nasconde il pulsante + New Tab in basso nella sidebar */
+#zen-create-new-button {
+  display: none !important;
+}
+
+/* Nasconde il separatore delle schede pinnate */
+.pinned-tabs-container-separator {
+  display: none !important;
+}
+
+/* Nasconde il tasto X (chiudi) su tutte le schede */
+.tabbrowser-tab .tab-close-button {
+  display: none !important;
+}
+
+/* Nasconde visivamente la scrollbar della lista schede (lo scroll resta attivo) */
+#tabbrowser-tabs,
+#tabbrowser-arrowscrollbox,
+#tabbrowser-arrowscrollbox::part(scrollbox) {
+  scrollbar-width: none !important;
+}
+
+/* Attenua leggermente le schede scaricate / in attesa */
+#tabbrowser-tabs .tabbrowser-tab[pending]:not([selected], [visuallyselected], :hover) .tab-icon-image,
+#tabbrowser-tabs .tabbrowser-tab[pending]:not([selected], [visuallyselected], :hover) .tab-label {
+  opacity: 0.6 !important;
+}

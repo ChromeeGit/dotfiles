@@ -2,3 +2,7 @@
 config/kitty/colors.conf
 config/quickshell/colors.json
 config/niri/colors.kdl
+config/zen/chrome/iriscolors.css
+config/zen/chrome/matugen-chrome.css
+config/zen/chrome/matugen-content.css
+config/zen/chrome/zen-themes.css

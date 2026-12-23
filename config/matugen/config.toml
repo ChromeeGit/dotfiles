@@ -12,3 +12,11 @@ post_hook = 'pkill -SIGUSR1 kitty || true'
 [templates.niri]
 input_path = '~/dotfiles/config/matugen/templates/niri-colors.kdl'
 output_path = '~/.config/niri/colors.kdl'
+
+[templates.zen]
+input_path = '~/dotfiles/config/matugen/templates/zen.css'
+output_path = '~/.config/zen/default/chrome/matugen-chrome.css'
+
+[templates.zen-content]
+input_path = '~/dotfiles/config/matugen/templates/zen-content.css'
+output_path = '~/.config/zen/default/chrome/matugen-content.css'

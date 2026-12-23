@@ -20,6 +20,23 @@ systemd.user.services.skwd-walld = {
     };
   };
 
+programs.dconf = {
+  enable = true;
+  profiles.user.databases = [
+    {
+      settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+      };
+      locks = [ "/org/gnome/desktop/interface/color-scheme" ];
+    }
+  ];
+};
+
+xdg.portal = {
+  enable = true;
+  extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+};
+
 environment.sessionVariables = {
   MOZ_LEGACY_PROFILES = "1";
 };
@@ -102,6 +119,9 @@ maid = {
 "quickshell".source = "{{home}}/dotfiles/config/quickshell";
 "kitty".source = "{{home}}/dotfiles/config/kitty";
 "nvim".source = "{{home}}/dotfiles/config/nvim";
+
+"gtk-3.0/settings.ini".source = "{{home}}/dotfiles/config/gtk-3.0/settings.ini";
+"gtk-4.0/settings.ini".source = "{{home}}/dotfiles/config/gtk-4.0/settings.ini";
 
 "zen/profiles.ini".source = "{{home}}/dotfiles/config/zen/profiles.ini";
 "zen/default/chrome".source = "{{home}}/dotfiles/config/zen/chrome";

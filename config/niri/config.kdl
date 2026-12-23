@@ -23,7 +23,7 @@ input {
 }
 
 layout {
-    gaps 2
+    gaps 0
     center-focused-column "never"
 
     preset-column-widths {
@@ -35,11 +35,11 @@ layout {
     default-column-width { proportion 0.5; }
 
     focus-ring {
-        width 2
+        width 0
     }
 
     border {
-        off
+        width 2
     }
 }
 
