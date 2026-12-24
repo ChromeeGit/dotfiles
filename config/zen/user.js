@@ -33,3 +33,13 @@ user_pref("browser.urlbar.suggest.history", false);
 user_pref("browser.urlbar.suggest.bookmark", false);
 user_pref("browser.urlbar.suggest.openpage", false);
 user_pref("browser.urlbar.maxRichResults", 0);
+
+// Firefox Sync (user.js resta l'unica fonte di verità per le preferenze)
+user_pref("services.sync.engine.prefs", false);
+user_pref("services.sync.engine.bookmarks", true);
+user_pref("services.sync.engine.history", true);
+user_pref("services.sync.engine.tabs", true);
+user_pref("services.sync.engine.addons", true);
+user_pref("services.sync.engine.passwords", false);
+user_pref("services.sync.engine.creditcards", false);
+user_pref("services.sync.engine.addresses", false);

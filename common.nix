@@ -20,6 +20,21 @@ systemd.user.services.skwd-walld = {
     };
   };
 
+systemd.tmpfiles.rules = [
+  "d /home/matteo/.config 0755 matteo users -"
+  "d /home/matteo/.config/niri 0755 matteo users -"
+  "d /home/matteo/.config/kitty 0755 matteo users -"
+  "d /home/matteo/.config/quickshell 0755 matteo users -"
+  "d /home/matteo/.config/zen 0755 matteo users -"
+  "d /home/matteo/.config/zen/default 0755 matteo users -"
+  "d /home/matteo/.config/zen/default/chrome 0755 matteo users -"
+  "f /home/matteo/.config/niri/colors.kdl 0644 matteo users -"
+  "f /home/matteo/.config/kitty/colors.conf 0644 matteo users -"
+  "f /home/matteo/.config/quickshell/colors.json 0644 matteo users - {}"
+  "f /home/matteo/.config/zen/default/chrome/matugen-chrome.css 0644 matteo users -"
+  "f /home/matteo/.config/zen/default/chrome/matugen-content.css 0644 matteo users -"
+];
+
 programs.dconf = {
   enable = true;
   profiles.user.databases = [
@@ -115,7 +130,7 @@ boot.loader.systemd-boot.extraInstallCommands = ''
 
 maid = {
     file.xdg_config = {
-"niri".source = "{{home}}/dotfiles/config/niri";
+"niri/config.kdl".source = ./config/niri/config.kdl;
 "quickshell".source = "{{home}}/dotfiles/config/quickshell";
 "kitty".source = "{{home}}/dotfiles/config/kitty";
 "nvim".source = "{{home}}/dotfiles/config/nvim";

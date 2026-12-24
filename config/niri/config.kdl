@@ -236,5 +236,9 @@ window-rule {
     draw-border-with-background false
 }
 
-include "colors.kdl"
+environment {
+    MOZ_LEGACY_PROFILES "1"
+}
+
+include optional=true "~/.config/niri/colors.kdl"
 
